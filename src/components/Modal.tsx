@@ -1,6 +1,7 @@
 import Image from "next/image";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faEye} from "@fortawesome/free-solid-svg-icons";
+import Link from "next/link";
 
 export default function Modal({ setIsOpenModal, post }) {
     const handleOutsideClick = (e) => {
@@ -34,9 +35,9 @@ export default function Modal({ setIsOpenModal, post }) {
                         </span>
                     </div>
 
-                    <h2 className="text-5xl font-bold text-[#333] mb-6 relative inline-block">
+                    <h2 className="text-5xl font-serif font-bold text-[#333] mb-6 relative inline-block">
                         <span className="absolute left-[-12px] top-1/2 -translate-y-1/2 w-3 h-8 bg-[#fb1] rounded-sm"></span>
-                        {post.name || 'Nome'}
+                        <Link href={"foto/" + (post.id || "0")}> {post.name || 'Nome'} </Link>
                     </h2>
 
                     <div className="flex gap-4 text-xl font-bold text-[#333]">

@@ -1,8 +1,16 @@
 import Image from "next/image";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faEye} from "@fortawesome/free-solid-svg-icons";
+import {Post} from "@/src/types";
 
-export default function CardImage( {gridRule, post, setIsOpenModal, setModalPostOpened} ) {
+interface CardPostProps {
+    gridRule: string;
+    post: Post;
+    setIsOpenModal: (isOpen: boolean) => void;
+    setModalPostOpened: (post: Post) => void;
+}
+
+export default function CardPost({gridRule, post, setIsOpenModal, setModalPostOpened}: CardPostProps ) {
 
     const handleOpenModal = () => {
         setModalPostOpened(post)
@@ -13,6 +21,7 @@ export default function CardImage( {gridRule, post, setIsOpenModal, setModalPost
         <div className={`${gridRule} relative rounded-md cursor-pointer aspect-square`} onClick={handleOpenModal}>
             <Image
                 src={post.path}
+                alt={post.path}
                 fill
                 className="object-cover"
             />

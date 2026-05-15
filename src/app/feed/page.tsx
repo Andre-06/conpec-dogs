@@ -1,11 +1,12 @@
 "use client"
 
 import {useEffect, useState} from "react";
-import CardImage from "@/src/components/CardImage";
+import CardPost from "@/src/components/CardPost";
 import Modal from "@/src/components/Modal";
+import {Post} from "@/src/types";
 
 
-const POSTS_PER_BATCH = 6;
+const POSTS_PER_BATCH: number = 6;
 
 function gridRuleIndex(index: number) {
     if (index === 0) return 'col-span-1 row-span-1'
@@ -14,10 +15,10 @@ function gridRuleIndex(index: number) {
     return 'col-span-1 row-span-1'
 }
 export default function Feed() {
-    const [posts, setPosts] = useState([])
-    const [isOpenModal, setIsOpenModal] = useState(false)
-    const [modalPostOpened, setModalPostOpened] = useState()
-    const [visiblePostsCount, setVisiblePostsCount] = useState(POSTS_PER_BATCH);
+    const [posts, setPosts] = useState<Post[]>([])
+    const [isOpenModal, setIsOpenModal] = useState<boolean>(false)
+    const [modalPostOpened, setModalPostOpened] = useState<Post | null>(null)
+    const [visiblePostsCount, setVisiblePostsCount] = useState<number>(POSTS_PER_BATCH);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -34,7 +35,7 @@ export default function Feed() {
 
     useEffect(() => {
         // TODO fetch posts com firebase
-        const fakePosts = Array.from({ length: 18 }, (_, i) => ({
+        const fakePosts: Post[] = Array.from({ length: 18 }, (_, i) => ({
             id: i,
             path: `https://picsum.photos/500/500?random=${i}`,
             visualizations: Math.floor(Math.random() * 10000),
@@ -46,7 +47,7 @@ export default function Feed() {
     return (
         <div className="grid grid-cols-3 grid-flow-dense gap-4 p-4">
             {posts.slice(0, visiblePostsCount).map((post, index) => (
-                <CardImage
+                <CardPost
                     key={post.id}
                     gridRule={gridRuleIndex(index)}
                     post = {post}

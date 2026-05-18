@@ -1,19 +1,17 @@
 "use client"
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Button } from "@/src/components/ui/button";
+import { Input } from "@/src/components/ui/input";
+import { Label } from "@/src/components/ui/label";
 import Link from "next/link";
 import React, {useState} from "react";
 import useLogin from "@/src/hooks/useLogin";
-import {useRouter} from "next/navigation";
-import {Alert} from "@/components/ui/alert";
+import {Alert} from "@/src/components/ui/alert";
 
 export default function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const {login, error, loading} = useLogin();
-    const router = useRouter();
 
     const handleSubmit = async (e) => {
         e.preventDefault()

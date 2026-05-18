@@ -1,5 +1,5 @@
 import {signInWithEmailAndPassword} from "@firebase/auth";
-import {auth} from "@/lib/firebase";
+import {auth} from "@/src/lib/firebase";
 import {useRouter} from "next/navigation";
 import {useState} from "react";
 

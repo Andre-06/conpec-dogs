@@ -8,7 +8,7 @@ import PostsStatistics from "@/src/components/PostsStatistics";
 import PostForm from "@/src/components/PostForm";
 import Modal from "@/src/components/Modal";
 import useLogout from "@/src/hooks/useLogout";
-import {Alert} from "@/components/ui/alert";
+import {Alert} from "@/src/components/ui/alert";
 
 type Tab = 'posts' | 'estatisticas' | 'postar';
 
@@ -80,7 +80,7 @@ export default function Profile() {
             <div className="mt-8">
                 {activeTab === 'posts' && <MyPosts setModalPostOpened={setModalPostOpened} setIsOpenModal={setIsOpenModal} />}
                 {activeTab === 'estatisticas' && <PostsStatistics />}
-                {activeTab === 'postar' && <PostForm />}
+                {activeTab === 'postar' && <PostForm setActiveTab={setActiveTab}/>}
             </div>
 
 

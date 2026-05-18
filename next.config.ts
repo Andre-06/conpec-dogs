@@ -5,12 +5,18 @@ const nextConfig: NextConfig = {
         remotePatterns: [
             {
                 protocol: 'https',
-                hostname: 'picsum.photos', // Exemplo: coloque o domínio do link aqui
+                hostname: 'picsum.photos',
                 port: '',
-                pathname: '/**', // Permite todas as pastas dentro do domínio
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
+                hostname: 'i.ibb.co',
+                port: '',
+                pathname: '/**',
             },
         ],
     },
-}
+};
 
 export default nextConfig;

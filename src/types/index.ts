@@ -4,11 +4,12 @@ export interface Comment {
 }
 
 export interface Post {
-    id: number
-    path: string
+    id: number;
+    userId: string;
+    path: string;
     visualizations: number;
     name?: string | 0;
-    author?: string;
+    author: string;
     weight?: number;
     age?: number;
     comments?: Comment[];

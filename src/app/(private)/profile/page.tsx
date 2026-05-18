@@ -18,10 +18,10 @@ export default function Profile() {
     const [modalPostOpened, setModalPostOpened] = useState()
     const {logout, error, loading} = useLogout()
 
-    const handleLogout = async (e) => {
-        e.preventDefault()
+    const handleLogout = async (e: React.MouseEvent) => {
+        e.preventDefault();
         await logout()
-    }
+    };
 
     const getTitle = () => {
         switch (activeTab) {

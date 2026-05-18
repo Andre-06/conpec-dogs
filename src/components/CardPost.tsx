@@ -33,7 +33,7 @@ export default function CardPost({gridRule, post, setIsOpenModal, setModalPostOp
             await updateDoc(postRef, {
                 visualizations: increment(1)
             })
-        } catch (error) {
+        } catch (error: Error) {
             console.log("Erro ao incrementar vizualização: " + error.message);
         }
     };

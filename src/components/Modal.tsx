@@ -26,7 +26,7 @@ export default function Modal({ setIsOpenModal, post }) {
         try {
             const postRef = doc(db, "posts", post.id);
             await deleteDoc(postRef);
-        } catch (error) {
+        } catch (error: Error) {
             console.log("Erro ao deletar o post: " + error.message)
         }
     };
@@ -55,7 +55,7 @@ export default function Modal({ setIsOpenModal, post }) {
 
           setComments([...comments, comment]);
 
-      } catch (error) {
+      } catch (error: Error) {
           console.log("Erro ao criar comentario: " + error);
       }
 

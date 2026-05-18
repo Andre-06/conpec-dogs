@@ -23,7 +23,7 @@ async function getPostsFromDB(): Promise<Post[]>{
         });
 
         return postList;
-    } catch (error) {
+    } catch (error: Error) {
         console.log("Erro ao buscar no firebase: " + error.message);
         return [];
     }
@@ -42,7 +42,7 @@ export default async function Feed() {
         weight: 10,
         age: 10,
         comments: []
-    }));
+    } as Post));
 
     const allPosts = [...posts, ...fakePosts];
 

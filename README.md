@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🐾 Dogs — Rede SociAU
 
-## Getting Started
+---
 
-First, run the development server:
+## 🚀 Tecnologias e Ecossistema
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+* **Framework Principal:** [Next.js 16+ (App Router)](https://nextjs.org/)
+* **Linguagem:** [TypeScript](https://www.typescriptlang.org/)
+* **Estilização & UI:** [Tailwind CSS](https://tailwindcss.com/)
+* **Backend-as-a-Service (BaaS):** [Firebase](https://firebase.google.com/)
+    * **Firebase Authentication**
+    * **Cloud Firestore**
+* **SDK de Administração:** `firebase-admin` — Utilizado de forma exclusiva no ambiente de servidor para isolar credenciais e realizar Server-Side Rendering sem conflitos de rede (gRPC).
+* **Hospedagem Externa de Mídia:** [API do ImgBB](https://imgbb.com/)
+
+---
+
+## 🏗️ Arquitetura e Padrões de Projeto (Design Patterns)
+
+### 1. Estrutura de Pastas e Rotas (App Router)
+
+```text
+src/
+├── actions/             # Server Actions (Mutações executadas diretamente no servidor)
+├── app/
+│   ├── (auth)/         # Grupo público de autenticação (Login/Cadastro com imagem de cobertura)
+│   ├── (private)/      # Grupo restrito (Layout protegido por barreira de autenticação)
+│   │   └── profile/    # Painel do usuário (Abas reativas: Posts, Estatísticas, Formulário)
+│   ├── (public)/       # Grupo aberto (Feed público com Server-Side Rendering)
+│   │   └── feed/
+│   ├── globals.css     # Diretivas do Tailwind e Tokens de design OKLCH
+│   └── layout.tsx      # Estrutura global do HTML (Header e Footer persistentes)
+├── components/         # Componentes reutilizáveis de interface (Card, Modal, Forms)
+├── hooks/              # Custom Hooks para abstração de lógica reativa (useAuth, useLogout)
+├── lib/                # Arquivos de configuração e inicialização de SDKs (Singletons)
+└── types/              # Arquivos de definição de tipos e contratos de dados (.ts)
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ⚙️ Instalação e Execução Local
 
-## Learn More
+1. **Clone o Repositório:**
+```bash
+git clone https://github.com/Andre-06/conpec-dogs.git
+cd conpec-dogs
 
-To learn more about Next.js, take a look at the following resources:
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Instale as Dependências do Ecossistema:**
+```bash
+npm install
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
 
-## Deploy on Vercel
+3. **Configure o arquivo de variáveis:**
+   Crie o arquivo `.env.local` na raiz do projeto e insira os blocos de chaves configurados na seção correspondente deste guia.
+4. **Execute o Ambiente de Desenvolvimento:**
+```bash
+npm run dev
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+5. **Acesse a Aplicação:**
+   Abra o navegador e acesse [http://localhost:3000](https://www.google.com/search?q=http://localhost:3000).
+   

@@ -13,11 +13,11 @@ export default function Login() {
     const [password, setPassword] = useState("");
     const {login, error, loading} = useLogin();
 
-    const handleSubmit = async (e) => {
-        e.preventDefault()
+    const handleSubmit = async (e: React.SubmitEvent) => {
+        e.preventDefault();
         await login({email, password})
 
-    }
+    };
 
     return (
         <div className="w-full space-y-8">

@@ -2,7 +2,7 @@
 
 import CardPost from "@/src/components/CardPost";
 import {useEffect, useState} from "react";
-import {collection, getDocs, query, where} from "@firebase/firestore";
+import {collection, getDocs, onSnapshot, query, where} from "@firebase/firestore";
 import {db} from "@/src/lib/firebase";
 import {Post} from "@/src/types";
 import useAuth from "@/src/hooks/useAuth";
@@ -17,18 +17,13 @@ export default function MyPosts ({setIsOpenModal, setModalPostOpened}) {
         if (!user) {
             return;
         }
+        setLoading(true);
+        const docsRef = collection(db, "posts");
+        const q = query(docsRef, where("userId", "==", user.uid));
 
-        const fetchUserPosts = async () => {
-            setLoading(true);
-            console.log("entrou");
-
-            const docsRef = collection(db, "posts");
-            const q = query(docsRef, where("userId", "==", user.uid));
-            const querySnapshot = await getDocs(q);
-
+        const unsubscribe = onSnapshot(q, (querySnapshot) => {
             const postsList: Post[] = querySnapshot.docs.map(doc => {
                 const data = doc.data();
-
                 return {
                     id: doc.id,
                     userId: data.userId,
@@ -44,10 +39,12 @@ export default function MyPosts ({setIsOpenModal, setModalPostOpened}) {
 
             setPosts(postsList);
             setLoading(false);
+        }, (error) => {
+            console.error("Erro ao escutar posts em tempo real:", error);
+            setLoading(false);
+        });
 
-        };
-
-        fetchUserPosts();
+        return () => unsubscribe();
 
     }, [user]);
 

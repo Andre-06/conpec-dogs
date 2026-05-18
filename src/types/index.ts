@@ -4,7 +4,7 @@ export interface Comment {
 }
 
 export interface Post {
-    id: number;
+    id: string;
     userId: string;
     path: string;
     visualizations: number;

@@ -29,7 +29,7 @@ export default function CardPost({gridRule, post, setIsOpenModal, setModalPostOp
         setIsOpenModal(true);
 
         try {
-            const postRef = doc(db, "posts", String(post.id));
+            const postRef = doc(db, "posts", post.id);
             await updateDoc(postRef, {
                 visualizations: increment(1)
             })

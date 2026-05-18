@@ -4,10 +4,9 @@ import {faEye, faTrashCan} from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 import useAuth from "@/src/hooks/useAuth";
 import {Button} from "@/src/components/ui/button";
-import {collection, deleteDoc, doc, updateDoc} from "@firebase/firestore";
+import {deleteDoc, doc, updateDoc} from "@firebase/firestore";
 import {db} from "@/src/lib/firebase";
 import {useRouter} from "next/navigation";
-import {Label} from "@/src/components/ui/label";
 import {Input} from "@/src/components/ui/input";
 import React, {useState} from "react";
 import {Post} from "@/src/types";
@@ -27,7 +26,6 @@ export default function Modal({ setIsOpenModal, post }) {
         try {
             const postRef = doc(db, "posts", post.id);
             await deleteDoc(postRef);
-            router.refresh();
         } catch (error) {
             console.log("Erro ao deletar o post: " + error.message)
         }
@@ -96,7 +94,7 @@ export default function Modal({ setIsOpenModal, post }) {
                                 <span className="opacity-50">
                                     <FontAwesomeIcon icon={faEye} />
                                 </span>
-                                 {post.visualizations}
+                                 {post.visualizations + 1}
                             </span>
                         </div>
 

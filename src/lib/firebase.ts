@@ -2,7 +2,6 @@ import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAnalytics, isSupported } from "firebase/analytics";
 import { getAuth } from "@firebase/auth";
 import {
-    getFirestore,
     initializeFirestore,
     persistentLocalCache,
     persistentMultipleTabManager

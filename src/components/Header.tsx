@@ -1,4 +1,4 @@
-"use client"
+"use client";;
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faUser, faPaw } from '@fortawesome/free-solid-svg-icons';
@@ -7,7 +7,7 @@ import useAuth from "@/src/hooks/useAuth";
 
 export default function Header () {
 
-    const {user, loading} = useAuth()
+    const {user} = useAuth();
 
     return (
         <div className="border-b border-gray-200">

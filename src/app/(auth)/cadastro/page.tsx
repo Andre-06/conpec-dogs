@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
@@ -14,11 +14,11 @@ export default function Logon() {
     const {logon, error, loading} = useLogon();
 
     const handleSubmit = async (e: React.SubmitEvent) => {
-        e.preventDefault()
+        e.preventDefault();
 
         await logon({username, email, password})
 
-    }
+    };
 
     return (
         <div className="w-full space-y-8">

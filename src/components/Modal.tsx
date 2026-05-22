@@ -12,7 +12,7 @@ import React, {useState} from "react";
 import {Post} from "@/src/types";
 
 export default function Modal({ setIsOpenModal, post }) {
-    const router = useRouter();
+    useRouter();
     const {user} = useAuth();
     const [loading, setLoading] = useState(false);
     const [comments, setComments] = useState(post.comments);

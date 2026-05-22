@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { cn } from "@/src/lib/utils";
+import React from "react";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 

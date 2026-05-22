@@ -14,9 +14,9 @@ type Tab = 'posts' | 'estatisticas' | 'postar';
 
 export default function Profile() {
     const [activeTab, setActiveTab] = useState<Tab>('posts');
-    const [isOpenModal, setIsOpenModal] = useState(false)
-    const [modalPostOpened, setModalPostOpened] = useState()
-    const {logout, error, loading} = useLogout()
+    const [isOpenModal, setIsOpenModal] = useState(false);
+    const [modalPostOpened, setModalPostOpened] = useState();
+    const {logout, error, loading} = useLogout();
 
     const handleLogout = async (e: React.MouseEvent) => {
         e.preventDefault();

@@ -10,9 +10,9 @@ export async function createPostAction(formData: FormData): Promise<{ success: b
     const imgbbFormData = new FormData();
     imgbbFormData.append("image", imgFile);
 
-    const apiKey = process.env.NEXT_PUBLIC_IMGBB_KEY;
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
-    const response = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
+    const response = await fetch(`${baseUrl}/api/upload-image`, {
         method: "POST",
         body: imgbbFormData,
     } as RequestInit);

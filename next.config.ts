@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
+const imgbbKey = process.env.NEXT_PUBLIC_IMGBB_KEY;
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
     images: {
         remotePatterns: [
             {
@@ -17,6 +20,15 @@ const nextConfig: NextConfig = {
             },
         ],
     },
+
+    async rewrites() {
+        return [
+            {
+                source: '/api/upload-image',
+                destination: `https://api.imgbb.com/1/upload?key=${imgbbKey}`
+            }
+        ]
+    }
 };
 
 export default nextConfig;

@@ -1,3 +1,5 @@
+import { Timestamp } from "@firebase/firestore"
+
 export interface Comment {
     author: string;
     text: string;
@@ -13,4 +15,12 @@ export interface Post {
     weight?: number;
     age?: number;
     comments?: Comment[];
+}
+
+export interface View {
+    id: string;
+    postAuthor: string;
+    postId: string;
+    postName: string;
+    viewedAt: Timestamp;
 }

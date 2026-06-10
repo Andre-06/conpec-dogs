@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, {useEffect, useState} from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTableCells, faChartSimple, faPlus, faSignOut } from "@fortawesome/free-solid-svg-icons";
 import MyPosts from "@/src/components/MyPosts";
@@ -9,14 +9,19 @@ import PostForm from "@/src/components/PostForm";
 import Modal from "@/src/components/Modal";
 import useLogout from "@/src/hooks/useLogout";
 import {Alert} from "@/src/components/ui/alert";
+import {collection, onSnapshot, query, where} from "@firebase/firestore";
+import {db} from "@/src/lib/firebase";
+import {Post} from "@/src/types";
+import useAuth from "@/src/hooks/useAuth";
 
 type Tab = 'posts' | 'estatisticas' | 'postar';
 
 export default function Profile() {
     const [activeTab, setActiveTab] = useState<Tab>('posts');
-    const [isOpenModal, setIsOpenModal] = useState(false);
-    const [modalPostOpened, setModalPostOpened] = useState();
-    const {logout, error, loading} = useLogout();
+    const {logout, error, loadingLogout} = useLogout();
+    const [posts, setPosts] = useState<Post[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const { user } = useAuth();
 
     const handleLogout = async (e: React.MouseEvent) => {
         e.preventDefault();
@@ -30,6 +35,45 @@ export default function Profile() {
             case 'postar': return "Poste Sua Foto";
         }
     };
+
+    useEffect(() => {
+
+        if (!user) {
+            return;
+        }
+        setLoading(true);
+        const docsRef = collection(db, "posts");
+        const q = query(docsRef, where("userId", "==", user.uid));
+
+        const unsubscribe = onSnapshot(q, (querySnapshot) => {
+            const postsList: Post[] = querySnapshot.docs.map(doc => {
+                const data = doc.data();
+                return {
+                    id: doc.id,
+                    userId: data.userId,
+                    path: data.path || "",
+                    visualizations: data.visualizations || 0,
+                    name: data.name,
+                    weight: data.weight,
+                    age: data.age,
+                    author: data.author,
+                    comments: data.comments || []
+                } as Post
+            });
+
+            setPosts(postsList);
+            setLoading(false);
+        }, (error) => {
+            console.error("Erro ao escutar posts em tempo real:", error);
+            setLoading(false);
+        });
+
+        return () => unsubscribe();
+
+    }, [user]);
+
+
+    if (loading) return <p>Carregando seus posts...</p>;
 
     return (
         <div className="w-full max-w-4xl mx-auto py-12">
@@ -69,7 +113,7 @@ export default function Profile() {
                         onClick={handleLogout}
                         className={`w-10 h-10 flex items-center justify-center rounded-md transition-colors
                                     bg-gray-100 text-gray-500 hover:bg-gray-200 ${
-                            loading ? "opacity-50" : 'opacity-100'
+                            loadingLogout ? "opacity-50" : 'opacity-100'
                         }`}
                     >
                         <FontAwesomeIcon icon={faSignOut} className="w-5 h-5" />
@@ -78,13 +122,11 @@ export default function Profile() {
             </div>
 
             <div className="mt-8">
-                {activeTab === 'posts' && <MyPosts setModalPostOpened={setModalPostOpened} setIsOpenModal={setIsOpenModal} />}
-                {activeTab === 'estatisticas' && <PostsStatistics />}
+                {activeTab === 'posts' && <MyPosts posts={posts} />}
+                {activeTab === 'estatisticas' && <PostsStatistics posts={posts} />}
                 {activeTab === 'postar' && <PostForm setActiveTab={setActiveTab}/>}
             </div>
 
-
-            { isOpenModal && <Modal setIsOpenModal={setIsOpenModal} post={modalPostOpened} /> }
         </div>
     );
 }

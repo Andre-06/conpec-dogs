@@ -2,9 +2,10 @@ import Image from "next/image";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faEye} from "@fortawesome/free-solid-svg-icons";
 import {Post} from "@/src/types";
-import {doc, increment, updateDoc} from "@firebase/firestore";
+import {collection, doc, increment, setDoc, updateDoc, serverTimestamp} from "@firebase/firestore";
 import {db} from "@/src/lib/firebase";
 import {useState} from "react";
+import useAuth from "@/src/hooks/useAuth";
 
 interface CardPostProps {
     gridRule: string;
@@ -14,11 +15,12 @@ interface CardPostProps {
 }
 
 export default function CardPost({gridRule, post, setIsOpenModal, setModalPostOpened}: CardPostProps ) {
+    const { user} = useAuth();
     const [visualizations, setVisualizations] = useState<number>(post.visualizations);
 
     const handleOpenModal = async () => {
-
-        setVisualizations(visualizations + 1);
+        const newVisualizations = visualizations + 1;
+        setVisualizations(newVisualizations);
 
         const updatedPost = {
             ...post,
@@ -35,6 +37,22 @@ export default function CardPost({gridRule, post, setIsOpenModal, setModalPostOp
             })
         } catch (error: Error) {
             console.log("Erro ao incrementar vizualização: " + error.message);
+        }
+
+        try {
+            const newsColRef = collection(db, "views");
+            const newDocRef = doc(newsColRef);
+
+            await setDoc(newDocRef, {
+                id: newDocRef.id,
+                viewedAt: serverTimestamp(),
+                postId: post.id,
+                postAuthor: post.author,
+                postName: post.name,
+            })
+
+        } catch (error: Error) {
+            console.log("Erro ao criar vizualização: " + error.message);
         }
     };
 
